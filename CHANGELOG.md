@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-12-09)
+
+### Fixes
+
+- Build with the setuptools helpers from `mujinbuildcommon` instead of importing them through `mujincommon`, which is often not installed yet when this package builds. The build then fell back to plain setuptools and left out the compiled translations. Under jhbuild a missing `mujinbuildcommon` is now a build error; other builds still fall back to plain setuptools.
+
 ## 0.3.1 (2026-11-23)
 
 ### Fixes
