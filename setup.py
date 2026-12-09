@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
 
+import os
+
 from distutils.core import setup
 try:
-    from mujincommon.setuptools import Distribution
-except (ImportError, SyntaxError):
+    from mujinbuildcommon.distributions import Distribution
+except ImportError:
+    # plain setuptools builds no translations, so a jhbuild build must not fall back to it
+    if os.getenv('UNDER_JHBUILD') == 'true':
+        raise
     from distutils.dist import Distribution
 
 version = {}
